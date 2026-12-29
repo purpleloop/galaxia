@@ -1,9 +1,7 @@
-package io.github.purpleloop.game.galaxia.gui;
+package io.github.purpleloop.game.galaxia.model;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-
-import io.github.purpleloop.game.galaxia.model.GalaxiaSession;
 
 /** The runnable for the game session. */
 public class SessionRunnable implements Runnable {

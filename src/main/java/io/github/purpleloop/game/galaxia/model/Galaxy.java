@@ -12,8 +12,8 @@ public class Galaxy {
     /** Global number of stars to generate in the galaxy. */
     private static final int GLOBAL_NUM_STARS = 20_000;
 
-    /** Maximum distance from the galaxy center. */
-    public static final double MAX_RADIUS = 800.0;
+    /** Maximum distance from the galaxy center (in kilo-parsecs). */
+    public static final double MAX_RADIUS = 15.0;
 
     /** Concentration of stars at the center (3-5). */
     public static final double CENTER_CONCENTRATION = 4.0;
@@ -79,8 +79,6 @@ public class Galaxy {
      */
     public void addStar(boolean notable) {
 
-        StarType starType = rand.nextEnumValue(StarType.class);
-
         // The radius is determined with an exponential law such that the number
         // of stars decreases exponentially from the center (bulb) to the
         // exterior.
@@ -105,6 +103,8 @@ public class Galaxy {
                 + MINIMAL_THICKNESS * MAX_RADIUS;
         double altitude = rand.nextGaussian() * thickness;
 
+        StarType starType = generateType(radius);
+
         Star star = null;
 
         if (notable) {
@@ -116,6 +116,43 @@ public class Galaxy {
         stars.add(star);
     }
 
+    /**
+     * Generates the star type according to the distance to the galaxy center.
+     * 
+     * @param radius distance to the center
+     */
+    private StarType generateType(double radius) {
+
+        StarType[] types = StarType.values();
+        double[] weights = new double[types.length];
+        double totalWeight = 0.0;
+
+        // Compute scores (height under gaussian) for each star type
+        for (int i = 0; i < types.length; i++) {
+            weights[i] = types[i].getProbabilityScore(radius);
+            totalWeight += weights[i];
+        }
+
+        // If the distance is extreme (all weights are near 0)
+        if (totalWeight <= 0.0) {
+            return StarType.DWARF_RED;
+        }
+
+        // Weighted random value
+        double randomValue = rand.nextDouble() * totalWeight;
+
+        double cummulativeWeight = 0.0;
+
+        for (int i = 0; i < types.length; i++) {
+            cummulativeWeight += weights[i];
+            if (randomValue <= cummulativeWeight) {
+                return types[i];
+            }
+        }
+
+        return types[types.length - 1];
+    }
+
     /** @return all the stars */
     public List<Star> getStars() {
         return stars;
@@ -125,7 +162,6 @@ public class Galaxy {
     public void update() {
 
         for (Star star : stars) {
-            star.concentrate(GLOBAL_MOVE);
             star.rotate(GLOBAL_MOVE);
         }
 

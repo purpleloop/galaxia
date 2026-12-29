@@ -9,7 +9,7 @@ import java.util.Map;
 import javax.swing.JPanel;
 
 import io.github.purpleloop.game.galaxia.model.GalaxiaSession;
-import io.github.purpleloop.game.galaxia.model.NotableStar;
+import io.github.purpleloop.game.galaxia.model.Galaxy;
 import io.github.purpleloop.game.galaxia.model.Star;
 import io.github.purpleloop.game.galaxia.model.StarType;
 
@@ -38,12 +38,12 @@ public class GamePanel extends JPanel {
 
         starColors = new HashMap<StarType, Color>();
 
-        starColors.put(StarType.MASSIVE_BLUE, new Color(0xba, 0xec, 0xfb, 0xff));
-        starColors.put(StarType.WHITE_YELLOW, new Color(0xf6, 0xf4, 0xa4, 0xff));
-        starColors.put(StarType.YELLOW, new Color(0xff, 0xea, 0x68, 0xff));
-        starColors.put(StarType.DWARF_ORANGE, new Color(0xe3, 0x77, 0x00, 0xff));
-        starColors.put(StarType.DWARF_RED, new Color(0xdf, 0x2d, 0x00, 0xff));
-        starColors.put(StarType.GIANT_RED, new Color(0xa9, 0x22, 0x00, 0xff));
+        starColors.put(StarType.MASSIVE_BLUE, new Color(0xe7, 0xf8, 0xcf, 0xff));
+        starColors.put(StarType.WHITE_YELLOW, new Color(0xff, 0xfd, 0x9b, 0x8f));
+        starColors.put(StarType.YELLOW, new Color(0xff, 0xee, 0x7f, 0x8f));
+        starColors.put(StarType.DWARF_ORANGE, new Color(0xff, 0xa0, 0x35, 0x8f));
+        starColors.put(StarType.DWARF_RED, new Color(0xff, 0x36, 0x03, 0x4f));
+        starColors.put(StarType.GIANT_RED, new Color(0xcd, 0x29, 0x00, 0xff));
 
         starSizes = new HashMap<StarType, Integer>();
 
@@ -84,15 +84,11 @@ public class GamePanel extends JPanel {
                 StarType starType = star.getType();
                 g.setColor(starColors.get(starType));
 
-                double radius = star.getRadius();
+                double radius = star.getRadius() / Galaxy.MAX_RADIUS * PANEL_WIDTH / 2.0;
                 double angle = star.getAngle();
                 double z = star.getAltitude();
 
-                int size = 2;
-
-                if (DISPLAY_SPECIFIC && star instanceof NotableStar) {
-                    size = starSizes.get(starType);
-                }
+                int size = starSizes.get(starType) / 2;
 
                 int x = (int) (PANEL_WIDTH / 2.0 + radius * Math.cos(angle) * 2.0 / 3.0
                         - radius * Math.sin(angle) * 2.0 / 3.0);

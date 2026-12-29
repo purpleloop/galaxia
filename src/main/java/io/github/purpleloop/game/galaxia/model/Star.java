@@ -6,7 +6,7 @@ public class Star {
     /** Type of star. */
     private StarType type;
 
-    /** Radius in the galaxy. */
+    /** Radius in the galaxy in kpc. */
     private double radius;
 
     /** Angle in the galaxy in degrees. */
@@ -19,7 +19,7 @@ public class Star {
      * Creates a new star.
      * 
      * @param type the type of star
-     * @param radius radius in the galaxy.
+     * @param radius radius in the galaxy in kpc.
      * @param angle angle in the galaxy in degrees.
      * @param altitude altitude
      */
@@ -35,7 +35,7 @@ public class Star {
         return type;
     }
 
-    /** @return radius in the galaxy */
+    /** @return radius in the galaxy in kpc */
     public double getRadius() {
         return radius;
     }
@@ -62,22 +62,6 @@ public class Star {
         }
         if (angle < 0) {
             angle = angle + 2.0 * Math.PI;
-        }
-    }
-
-    /**
-     * Concentrate the star (radius) relatively to the galaxy center.
-     * 
-     * @param delta radius delta
-     */
-    public void concentrate(double delta) {
-        radius = radius - delta;
-        if (radius <= 0.0) {
-            radius += Galaxy.MAX_RADIUS;
-        }
-
-        if (radius >= Galaxy.MAX_RADIUS) {
-            radius -= Galaxy.MAX_RADIUS;
         }
     }
 

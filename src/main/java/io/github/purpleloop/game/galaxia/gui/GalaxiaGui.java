@@ -10,7 +10,9 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import io.github.purpleloop.game.galaxia.model.GalaxiaSession;
+import io.github.purpleloop.game.galaxia.model.RunnableObserver;
 import io.github.purpleloop.game.galaxia.model.SessionObserver;
+import io.github.purpleloop.game.galaxia.model.SessionRunnable;
 
 /** The graphical user interface main frame. */
 public class GalaxiaGui extends JFrame implements RunnableObserver, SessionObserver {

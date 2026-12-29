@@ -1,4 +1,4 @@
-package io.github.purpleloop.game.galaxia.gui;
+package io.github.purpleloop.game.galaxia.model;
 
 /** A runnable observer. */
 public interface RunnableObserver {
