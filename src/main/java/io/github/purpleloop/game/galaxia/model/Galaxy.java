@@ -33,6 +33,18 @@ public class Galaxy {
     /** Winding of arms in radiant. */
     private static final double ARM_WINDING = 6.0;
 
+    /** Maximal height of the central bulb relative to the total radius. */
+    private static final double CENTRAL_BULB_HEIGHT = 0.12;
+
+    /** Decrease of the bulb thickness relative to the total radius. */
+    private static final double CENTRAL_BULB_HEIGHT_DECREASE = 2.0;
+
+    /**
+     * Height of the galaxy disc at the end of the spiral arms (relative to the
+     * total radius).
+     */
+    private static final double MINIMAL_THICKNESS = 0.015;
+
     /** Global movement increment for update. */
     private static final double GLOBAL_MOVE = 0.005;
 
@@ -42,20 +54,30 @@ public class Galaxy {
     /** All the stars. */
     private List<Star> stars;
 
+    /** Notable stars (subset of all stars). */
+    private List<Star> notableStars;
+
     /** Galaxy constructor. */
     public Galaxy() {
         stars = new ArrayList<Star>();
+        notableStars = new ArrayList<Star>();
 
         rand = new RandomGenerator();
 
         for (int i = 0; i < GLOBAL_NUM_STARS; i++) {
-            addStar();
+
+            // Generate a notable star every 100 stars
+            addStar(i % 100 == 0);
         }
 
     }
 
-    /** Add a new star to the galaxy. */
-    public void addStar() {
+    /**
+     * Add a new star to the galaxy.
+     * 
+     * @param notable is the star notable ?
+     */
+    public void addStar(boolean notable) {
 
         StarType starType = rand.nextEnumValue(StarType.class);
 
@@ -78,7 +100,19 @@ public class Galaxy {
         // Global angle for the star (sum of all effects).
         double angle = armBaseAngle + ARM_WINDING * (radius / MAX_RADIUS) + angularNoise;
 
-        Star star = new Star(starType, radius, angle);
+        double thickness = CENTRAL_BULB_HEIGHT * MAX_RADIUS
+                * Math.exp(-CENTRAL_BULB_HEIGHT_DECREASE * (radius / MAX_RADIUS))
+                + MINIMAL_THICKNESS * MAX_RADIUS;
+        double altitude = rand.nextGaussian() * thickness;
+
+        Star star = null;
+
+        if (notable) {
+            notableStars.add(star);
+            star = new NotableStar(starType, radius, angle, altitude);
+        } else {
+            star = new Star(starType, radius, angle, altitude);
+        }
         stars.add(star);
     }
 

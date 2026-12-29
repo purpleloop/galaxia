@@ -9,6 +9,7 @@ import java.util.Map;
 import javax.swing.JPanel;
 
 import io.github.purpleloop.game.galaxia.model.GalaxiaSession;
+import io.github.purpleloop.game.galaxia.model.NotableStar;
 import io.github.purpleloop.game.galaxia.model.Star;
 import io.github.purpleloop.game.galaxia.model.StarType;
 
@@ -23,6 +24,9 @@ public class GamePanel extends JPanel {
 
     /** Game view height. */
     private static final int PANEL_HEIGHT = 800;
+
+    /** Enhance display for specific stars ? */
+    private static final boolean DISPLAY_SPECIFIC = false;
 
     /** Colors for each star type. */
     private static Map<StarType, Color> starColors;
@@ -82,13 +86,20 @@ public class GamePanel extends JPanel {
 
                 double radius = star.getRadius();
                 double angle = star.getAngle();
-                
-                // TODO Size for specific star systems (may be later)
-                int size = starSizes.get(starType);
+                double z = star.getAltitude();
 
-                int x = (int) (PANEL_WIDTH / 2.0 + radius * Math.cos(angle));
-                int y = (int) (PANEL_HEIGHT / 2.0 + radius * Math.sin(angle));
-                g.fillOval(x, y, 2, 2);
+                int size = 2;
+
+                if (DISPLAY_SPECIFIC && star instanceof NotableStar) {
+                    size = starSizes.get(starType);
+                }
+
+                int x = (int) (PANEL_WIDTH / 2.0 + radius * Math.cos(angle) * 2.0 / 3.0
+                        - radius * Math.sin(angle) * 2.0 / 3.0);
+                int y = (int) (PANEL_HEIGHT / 2.0 + radius * Math.cos(angle) / 4.0
+                        + radius * Math.sin(angle) / 4.0 + z / 2.0);
+
+                g.fillOval(x, y, size, size);
             }
 
         }
