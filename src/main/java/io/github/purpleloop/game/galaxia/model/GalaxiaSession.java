@@ -12,12 +12,17 @@ public class GalaxiaSession {
     /** Is the session running ? */
     private boolean running;
 
-    // Dummy counter
-    private int i = 0;
+    /** The galaxy. */
+    private Galaxy galaxy;
+
+    /** The sessionObserver */
+    private SessionObserver sessionObserver;
 
     /** The session constructor. */
-    public GalaxiaSession() {
-        running = true;
+    public GalaxiaSession(SessionObserver sessionObserver) {
+        this.running = true;
+        this.sessionObserver = sessionObserver;
+        this.galaxy = new Galaxy();
     }
 
     /** @return is the session running ? */
@@ -27,14 +32,12 @@ public class GalaxiaSession {
 
     /** Updates the game session. */
     public void updateSession() {
+        sessionObserver.sessionUpdated();
+    }
 
-        LOG.debug("Session update {}", i);
-
-        i++;
-        if (i > 200) {
-            running = false;
-        }
-
+    /** @return the explored galaxy */
+    public Galaxy getGalaxy() {
+        return galaxy;
     }
 
 }

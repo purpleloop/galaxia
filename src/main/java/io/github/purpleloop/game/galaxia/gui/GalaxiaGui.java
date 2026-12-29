@@ -10,9 +10,10 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import io.github.purpleloop.game.galaxia.model.GalaxiaSession;
+import io.github.purpleloop.game.galaxia.model.SessionObserver;
 
 /** The graphical user interface main frame. */
-public class GalaxiaGui extends JFrame implements RunnableObserver {
+public class GalaxiaGui extends JFrame implements RunnableObserver, SessionObserver {
 
     /** Class logger. */
     private static final Logger LOG = LogManager.getLogger(GalaxiaGui.class);
@@ -36,17 +37,24 @@ public class GalaxiaGui extends JFrame implements RunnableObserver {
         setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
         pack();
 
+        gamePanel.setSession(gameSession);
+
         LOG.debug("Setup GUI done");
     }
 
     /** Creates a new game session. */
     private void createGameSession() {
-        
-        gameSession = new GalaxiaSession();
+
+        gameSession = new GalaxiaSession(this);
         SessionRunnable sessionRunnable = new SessionRunnable(gameSession, this);
 
         Thread.startVirtualThread(sessionRunnable);
         LOG.info("Session runnable initiated");
+    }
+
+    @Override
+    public void sessionUpdated() {
+        repaint();
     }
 
     @Override
