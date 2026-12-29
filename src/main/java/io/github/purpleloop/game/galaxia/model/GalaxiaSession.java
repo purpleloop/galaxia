@@ -18,7 +18,11 @@ public class GalaxiaSession {
     /** The sessionObserver */
     private SessionObserver sessionObserver;
 
-    /** The session constructor. */
+    /**
+     * The session constructor.
+     * 
+     * @param sessionObserver the session observer
+     */
     public GalaxiaSession(SessionObserver sessionObserver) {
         this.running = true;
         this.sessionObserver = sessionObserver;
@@ -32,6 +36,9 @@ public class GalaxiaSession {
 
     /** Updates the game session. */
     public void updateSession() {
+
+        galaxy.update();
+
         sessionObserver.sessionUpdated();
     }
 

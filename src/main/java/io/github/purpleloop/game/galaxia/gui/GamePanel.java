@@ -82,11 +82,13 @@ public class GamePanel extends JPanel {
 
                 double radius = star.getRadius();
                 double angle = star.getAngle();
+                
+                // TODO Size for specific star systems (may be later)
                 int size = starSizes.get(starType);
 
-                int x = (int) (PANEL_WIDTH / 2.0 + radius * Math.cos(angle / 360.0 * 2 * Math.PI));
-                int y = (int) (PANEL_HEIGHT / 2.0 + radius * Math.sin(angle / 360.0 * 2 * Math.PI));
-                g.fillOval(x, y, size, size);
+                int x = (int) (PANEL_WIDTH / 2.0 + radius * Math.cos(angle));
+                int y = (int) (PANEL_HEIGHT / 2.0 + radius * Math.sin(angle));
+                g.fillOval(x, y, 2, 2);
             }
 
         }

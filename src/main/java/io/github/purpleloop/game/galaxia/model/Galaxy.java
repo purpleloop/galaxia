@@ -2,13 +2,42 @@ package io.github.purpleloop.game.galaxia.model;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Random;
 
-/** Represents the galaxy to explore. */
+/**
+ * Represents the galaxy to explore. The galaxy is supposed to be a typical
+ * spiral.
+ */
 public class Galaxy {
 
+    /** Global number of stars to generate in the galaxy. */
+    private static final int GLOBAL_NUM_STARS = 20_000;
+
+    /** Maximum distance from the galaxy center. */
+    public static final double MAX_RADIUS = 800.0;
+
+    /** Concentration of stars at the center (3-5). */
+    public static final double CENTER_CONCENTRATION = 4.0;
+
+    /** Number of spiral arms. */
+    public static final int NUM_ARMS = 4;
+
+    /** Standard deviation for the angular width of a spiral arm. */
+    public static final double ANGULAR_ARM_STD_DEVIATION = 0.25;
+
+    /**
+     * Security factor to avoid zero divide. This factor also adjust the arm
+     * formation near / far from the galaxy bulb.
+     */
+    private static final double ANGULAR_BULB_FACTOR = 0.2;
+
+    /** Winding of arms in radiant. */
+    private static final double ARM_WINDING = 6.0;
+
+    /** Global movement increment for update. */
+    private static final double GLOBAL_MOVE = 0.005;
+
     /** Random generator. */
-    private Random rnd = new Random();
+    private RandomGenerator rand;
 
     /** All the stars. */
     private List<Star> stars;
@@ -17,7 +46,9 @@ public class Galaxy {
     public Galaxy() {
         stars = new ArrayList<Star>();
 
-        for (int i = 0; i < 2000; i++) {
+        rand = new RandomGenerator();
+
+        for (int i = 0; i < GLOBAL_NUM_STARS; i++) {
             addStar();
         }
 
@@ -26,16 +57,44 @@ public class Galaxy {
     /** Add a new star to the galaxy. */
     public void addStar() {
 
-        StarType[] types = StarType.values();
-        int typeIndex = rnd.nextInt(types.length);
+        StarType starType = rand.nextEnumValue(StarType.class);
 
-        Star star = new Star(types[typeIndex], rnd.nextInt(400), rnd.nextInt(360));
+        // The radius is determined with an exponential law such that the number
+        // of stars decreases exponentially from the center (bulb) to the
+        // exterior.
+        double radius = MAX_RADIUS
+                * (-Math.log(1.0 - rand.nextDouble() * (1.0 - Math.exp(-CENTER_CONCENTRATION)))
+                        / CENTER_CONCENTRATION);
+
+        // Choice of the spiral arm, determine the base angle for this arm
+        int arm = rand.nextInt(NUM_ARMS);
+        double armBaseAngle = arm * (2.0 * Math.PI) / NUM_ARMS;
+
+        // Choice of the angle variation of the star relative to the arm
+        double stdDevArmDistance = ANGULAR_ARM_STD_DEVIATION
+                / (ANGULAR_BULB_FACTOR + (radius / MAX_RADIUS));
+        double angularNoise = rand.nextGaussian() * stdDevArmDistance;
+
+        // Global angle for the star (sum of all effects).
+        double angle = armBaseAngle + ARM_WINDING * (radius / MAX_RADIUS) + angularNoise;
+
+        Star star = new Star(starType, radius, angle);
         stars.add(star);
     }
 
     /** @return all the stars */
     public List<Star> getStars() {
         return stars;
+    }
+
+    /** Update the galaxy. */
+    public void update() {
+
+        for (Star star : stars) {
+            star.concentrate(GLOBAL_MOVE);
+            star.rotate(GLOBAL_MOVE);
+        }
+
     }
 
 }

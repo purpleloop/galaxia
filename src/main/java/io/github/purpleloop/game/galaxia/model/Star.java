@@ -40,4 +40,35 @@ public class Star {
         return angle;
     }
 
+    /**
+     * Rotates the star relatively to the galaxy center.
+     * 
+     * @param delta angle rotation in radiant
+     */
+    public void rotate(double delta) {
+        angle = angle + delta;
+        if (angle > 2.0 * Math.PI) {
+            angle = angle - 2.0 * Math.PI;
+        }
+        if (angle < 0) {
+            angle = angle + 2.0 * Math.PI;
+        }
+    }
+
+    /**
+     * Concentrate the star (radius) relatively to the galaxy center.
+     * 
+     * @param delta radius delta
+     */
+    public void concentrate(double delta) {
+        radius = radius - delta;
+        if (radius <= 0.0) {
+            radius += Galaxy.MAX_RADIUS;
+        }
+
+        if (radius >= Galaxy.MAX_RADIUS) {
+            radius -= Galaxy.MAX_RADIUS;
+        }
+    }
+
 }
