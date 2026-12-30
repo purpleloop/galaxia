@@ -26,18 +26,18 @@ public class Galaxy {
 
     /**
      * Security factor to avoid zero divide. This factor also adjust the arm
-     * formation near / far from the galaxy bulb.
+     * formation near / far from the galaxy bulge.
      */
-    private static final double ANGULAR_BULB_FACTOR = 0.2;
+    private static final double ANGULAR_BULGE_FACTOR = 0.2;
 
     /** Winding of arms in radiant. */
     private static final double ARM_WINDING = 6.0;
 
-    /** Maximal height of the central bulb relative to the total radius. */
-    private static final double CENTRAL_BULB_HEIGHT = 0.12;
+    /** Maximal height of the central bulge relative to the total radius. */
+    private static final double CENTRAL_BULGE_HEIGHT = 0.12;
 
-    /** Decrease of the bulb thickness relative to the total radius. */
-    private static final double CENTRAL_BULB_HEIGHT_DECREASE = 2.0;
+    /** Decrease of the bulge thickness relative to the total radius. */
+    private static final double CENTRAL_BULGE_HEIGHT_DECREASE = 2.0;
 
     /**
      * Height of the galaxy disc at the end of the spiral arms (relative to the
@@ -80,7 +80,7 @@ public class Galaxy {
     public void addStar(boolean notable) {
 
         // The radius is determined with an exponential law such that the number
-        // of stars decreases exponentially from the center (bulb) to the
+        // of stars decreases exponentially from the center (bulge) to the
         // exterior.
         double radius = MAX_RADIUS
                 * (-Math.log(1.0 - rand.nextDouble() * (1.0 - Math.exp(-CENTER_CONCENTRATION)))
@@ -92,14 +92,14 @@ public class Galaxy {
 
         // Choice of the angle variation of the star relative to the arm
         double stdDevArmDistance = ANGULAR_ARM_STD_DEVIATION
-                / (ANGULAR_BULB_FACTOR + (radius / MAX_RADIUS));
+                / (ANGULAR_BULGE_FACTOR + (radius / MAX_RADIUS));
         double angularNoise = rand.nextGaussian() * stdDevArmDistance;
 
         // Global angle for the star (sum of all effects).
         double angle = armBaseAngle + ARM_WINDING * (radius / MAX_RADIUS) + angularNoise;
 
-        double thickness = CENTRAL_BULB_HEIGHT * MAX_RADIUS
-                * Math.exp(-CENTRAL_BULB_HEIGHT_DECREASE * (radius / MAX_RADIUS))
+        double thickness = CENTRAL_BULGE_HEIGHT * MAX_RADIUS
+                * Math.exp(-CENTRAL_BULGE_HEIGHT_DECREASE * (radius / MAX_RADIUS))
                 + MINIMAL_THICKNESS * MAX_RADIUS;
         double altitude = rand.nextGaussian() * thickness;
 
@@ -135,7 +135,7 @@ public class Galaxy {
 
         // If the distance is extreme (all weights are near 0)
         if (totalWeight <= 0.0) {
-            return StarType.DWARF_RED;
+            return StarType.RED_DWARF;
         }
 
         // Weighted random value

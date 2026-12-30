@@ -4,13 +4,13 @@ package io.github.purpleloop.game.galaxia.model;
 public enum StarType {
 
     /**
-     * A huge massive intense blue star. Young stars are rare and reside in
+     * A huge massive intense blue star. Young stars are very rare and reside in
      * external arms.
      */
     MASSIVE_BLUE(0.01, 10.0, 2.0),
 
     /**
-     * A white-yellow big star. Uncommon, they reside in external and spiral
+     * A white-yellow big star. They are rare and reside in external and spiral
      * arms of galaxies.
      */
     WHITE_YELLOW(0.04, 9.0, 2.5),
@@ -19,17 +19,17 @@ public enum StarType {
     YELLOW(0.1, 8.0, 3.0),
 
     /** An orange dwarf star. In middle zones of galaxies. */
-    DWARF_ORANGE(0.2, 7.0, 4.0),
+    ORANGE_DWARF(0.2, 7.0, 4.0),
 
     /**
-     * A small dark dwarf red star. Abundant, everywhere in a galaxy, peak near
-     * interior.
+     * A small dark red dwarf star. Abundant, everywhere in a galaxy, peaking near
+     * the interior.
      */
-    DWARF_RED(0.5, 5.0, 5.0),
+    RED_DWARF(0.5, 5.0, 5.0),
 
     /**
-     * An unstable giant or super-giant red star. Concentrated near galaxy
-     * bulbs.
+     * An unstable red giant or supergiant star. Concentrated near galaxy
+     * bulge.
      */
     GIANT_RED(0.15, 1.5, 2.0);
 

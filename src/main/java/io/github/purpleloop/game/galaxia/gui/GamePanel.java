@@ -41,8 +41,8 @@ public class GamePanel extends JPanel {
         starColors.put(StarType.MASSIVE_BLUE, new Color(0xe7, 0xf8, 0xcf, 0xff));
         starColors.put(StarType.WHITE_YELLOW, new Color(0xff, 0xfd, 0x9b, 0x8f));
         starColors.put(StarType.YELLOW, new Color(0xff, 0xee, 0x7f, 0x8f));
-        starColors.put(StarType.DWARF_ORANGE, new Color(0xff, 0xa0, 0x35, 0x8f));
-        starColors.put(StarType.DWARF_RED, new Color(0xff, 0x36, 0x03, 0x4f));
+        starColors.put(StarType.ORANGE_DWARF, new Color(0xff, 0xa0, 0x35, 0x8f));
+        starColors.put(StarType.RED_DWARF, new Color(0xff, 0x36, 0x03, 0x4f));
         starColors.put(StarType.GIANT_RED, new Color(0xcd, 0x29, 0x00, 0xff));
 
         starSizes = new HashMap<StarType, Integer>();
@@ -50,8 +50,8 @@ public class GamePanel extends JPanel {
         starSizes.put(StarType.MASSIVE_BLUE, 10);
         starSizes.put(StarType.WHITE_YELLOW, 8);
         starSizes.put(StarType.YELLOW, 6);
-        starSizes.put(StarType.DWARF_ORANGE, 4);
-        starSizes.put(StarType.DWARF_RED, 2);
+        starSizes.put(StarType.ORANGE_DWARF, 4);
+        starSizes.put(StarType.RED_DWARF, 2);
         starSizes.put(StarType.GIANT_RED, 10);
     }
 
